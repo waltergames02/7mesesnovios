@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Meses Contigo, Mi Negrita ❤️</title>
+    
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías románticas y legibles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'script': ['"Dancing Script"', 'cursive'],
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        wine: {
+                            950: '#1a050b',
+                            900: '#2d0914',
+                            800: '#4a0e20',
+                            700: '#6e1631',
+                        },
+                        rosegold: {
+                            300: '#f5d0c5',
+                            400: '#e6a89c',
+                            500: '#d48276',
+                        },
+                        cream: '#fdf6f0'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para animaciones, partículas y efectos 3D */
+        body {
+            background: radial-gradient(circle at top, #3b0b19 0%, #1a050b 65%, #0f0206 100%);
+            color: #fdf6f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Lienzo de partículas de fondo */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Efecto cristalino (Glassmorphism) */
+        .glass-card {
+            background: rgba(45, 9, 20, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 168, 156, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Animación de latido suave */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2.2s infinite ease-in-out;
+        }
+
+        /* Animación de brillo dorado */
+        .gold-glow {
+            text-shadow: 0 0 20px rgba(230, 168, 156, 0.5);
+        }
+
+        /* Tarjetas giratorias 3D (Flip Cards) */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Animación del sobre de bienvenida */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.8s ease-in-out;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Cursor parpadeante para máquina de escribir */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #e6a89c;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Barra de desplazamiento elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a050b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6e1631;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e6a89c;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosegold-500 selection:text-white">
+
+    <!-- Canvas para corazones flotantes y destellos -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- =====================================================================
+         1. PANTALLA DE BIENVENIDA / SOBRE INTERACTIVO
+         ===================================================================== -->
+    <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-gradient-to-b from-wine-950 via-wine-900 to-wine-950 transition-opacity duration-1000">
+        <div class="text-center max-w-md mx-auto z-10">
+            <p class="text-rosegold-400 tracking-widest uppercase text-xs sm:text-sm mb-2 animate-pulse">
+                Una sorpresa adelantada para ti...
+            </p>
+            <h1 class="font-script text-5xl sm:text-6xl text-cream mb-8 gold-glow">
+                Para Mi Negrita
+            </h1>
+
+            <!-- Sobre Interactivo -->
+            <div id="envelope-wrapper" onclick="openSurprise()" class="cursor-pointer group relative w-72 h-48 sm:w-80 sm:h-52 mx-auto bg-gradient-to-br from-wine-700 to-wine-800 rounded-2xl shadow-2xl border border-rosegold-400/40 flex items-center justify-center transition-transform duration-300 hover:scale-105">
+                <!-- Solapa del sobre -->
+                <div class="envelope-flap absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-wine-800 to-wine-900 rounded-t-2xl border-b border-rosegold-400/30 z-20 flex items-end justify-center pb-2">
+                </div>
+                
+                <!-- Sello de corazón -->
+                <div class="z-30 w-16 h-16 rounded-full bg-gradient-to-tr from-rosegold-500 to-rosegold-300 shadow-lg flex items-center justify-center animate-heartbeat group-hover:shadow-rosegold-400/50">
+                    <i class="fas fa-heart text-wine-950 text-2xl"></i>
+                </div>
+
+                <div class="absolute bottom-4 text-xs text-rosegold-300/90 font-medium tracking-wider uppercase">
+                    Toca el corazón para abrir
+                </div>
+            </div>
+
+            <p class="mt-8 text-cream/70 text-xs sm:text-sm italic">
+                <i class="fas fa-volume-up mr-1 text-rosegold-400"></i> Sube un poquito el volumen de tu dispositivo
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CONTROLES FLOTANTES (MÚSICA)
+         ===================================================================== -->
+    <div id="floating-controls" class="fixed bottom-4 right-4 z-40 flex items-center gap-3 opacity-0 transition-opacity duration-700 pointer-events-none">
+        <button id="music-toggle" onclick="toggleMusic()" class="glass-card px-4 py-3 rounded-full text-rosegold-300 hover:text-white hover:border-rosegold-400 transition-all flex items-center gap-2 shadow-lg cursor-pointer pointer-events-auto" title="Música romántica">
+            <i id="music-icon" class="fas fa-play text-sm text-rosegold-400"></i>
+            <span id="music-label" class="text-xs font-medium hidden sm:inline">Reproducir música</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL DE LA PÁGINA
+         ===================================================================== -->
+    <main id="main-content" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-20 opacity-0 transition-opacity duration-1000">
+
+        <!-- ENCABEZADO HERO -->
+        <header class="text-center space-y-4 pt-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-rosegold-300 text-xs sm:text-sm tracking-wide">
+                <i class="fas fa-sparkles text-rosegold-400"></i>
+                <span>8 de Mayo 2026 — 8 de Diciembre 2026</span>
+                <i class="fas fa-sparkles text-rosegold-400"></i>
+            </div>
+            
+            <h1 class="font-script text-5xl sm:text-7xl text-cream gold-glow leading-tight">
+                Felices 7 Meses, Mi Negrita
+            </h1>
+            
+            <p class="font-serif italic text-lg sm:text-xl text-rosegold-300 max-w-2xl mx-auto">
+                "Aunque nuestro día oficial sea el 8, hoy que por fin nos vemos celebramos por adelantado cuánto te amo."
+            </p>
+        </header>
+
+        <!-- =====================================================================
+             2. CONTADORES EN TIEMPO REAL
+             ===================================================================== -->
+        <section class="space-y-8">
+            <!-- Tiempo juntos desde el 8 de mayo de 2026 -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+                <h2 class="font-serif text-2xl sm:text-3xl text-rosegold-300 mb-2">
+                    Nuestro Tiempo Juntos
+                </h2>
+                <p class="text-xs sm:text-sm text-cream/70 mb-6">
+                    Cada segundo desde aquel mágico 8 de mayo de 2026
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+                    <div class="bg-wine-950/60 border border-rosegold-400/20 rounded-2xl p-4">
+                        <span id="together-days" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold-300">0</span>
+                        <span class="text-xs uppercase tracking-wider text-cream/70 mt-1 block">Días</span>
+                    </div>
+                    <div class="bg-wine-950/60 border border-rosegold-400/20 rounded-2xl p-4">
+                        <span id="together-hours" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold-300">0</span>
+                        <span class="text-xs uppercase tracking-wider text-cream/70 mt-1 block">Horas</span>
+                    </div>
+                    <div class="bg-wine-950/60 border border-rosegold-400/20 rounded-2xl p-4">
+                        <span id="together-minutes" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold-300">0</span>
+                        <span class="text-xs uppercase tracking-wider text-cream/70 mt-1 block">Minutos</span>
+                    </div>
+                    <div class="bg-wine-950/60 border border-rosegold-400/20 rounded-2xl p-4">
+                        <span id="together-seconds" class="block font-serif text-3xl sm:text-4xl font-bold text-rosegold-400">0</span>
+                        <span class="text-xs uppercase tracking-wider text-cream/70 mt-1 block">Segundos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuenta regresiva para el 8 de diciembre de 2026 -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center border-rosegold-400/40 relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 text-rosegold-400/10 text-8xl pointer-events-none">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-cream mb-1">
+                    <i class="fas fa-hourglass-half text-rosegold-400 mr-2"></i>Cuenta Regresiva al 8 de Diciembre
+                </h3>
+                <p id="countdown-subtitle" class="text-xs sm:text-sm text-rosegold-300 mb-5">
+                    Falta muy poco para nuestros 7 meses oficiales, pero hoy ya empezamos a celebrarlo juntos...
+                </p>
+                
+                <div id="countdown-grid" class="flex justify-center gap-3 sm:gap-6">
+                    <div class="text-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-wine-800/80 border border-rosegold-400/30 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-cream mx-auto">
+                            <span id="cd-days">0</span>
+                        </div>
+                        <span class="text-[11px] uppercase text-rosegold-300 mt-1 block">Días</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-wine-800/80 border border-rosegold-400/30 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-cream mx-auto">
+                            <span id="cd-hours">0</span>
+                        </div>
+                        <span class="text-[11px] uppercase text-rosegold-300 mt-1 block">Horas</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-wine-800/80 border border-rosegold-400/30 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-cream mx-auto">
+                            <span id="cd-minutes">0</span>
+                        </div>
+                        <span class="text-[11px] uppercase text-rosegold-300 mt-1 block">Min</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-wine-800/80 border border-rosegold-400/30 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-rosegold-400 mx-auto">
+                            <span id="cd-seconds">0</span>
+                        </div>
+                        <span class="text-[11px] uppercase text-rosegold-300 mt-1 block">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. CARTA DE AMOR INTERACTIVA (MÁQUINA DE ESCRIBIR)
+             ===================================================================== -->
+        <section class="glass-card rounded-3xl p-6 sm:p-12 relative">
+            <div class="flex items-center justify-between border-b border-rosegold-400/20 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-rosegold-500/20 flex items-center justify-center text-rosegold-400">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl text-cream">Carta para Mi Negrita</h2>
+                        <p class="text-xs text-rosegold-300">Escrita con todo mi corazón</p>
+                    </div>
+                </div>
+                <button onclick="instantFinishLetter()" id="skip-typing-btn" class="text-xs text-rosegold-300 hover:text-white underline cursor-pointer">
+                    Leer completa
+                </button>
+            </div>
+
+            <div id="love-letter-container" class="font-serif text-base sm:text-lg leading-relaxed text-cream/90 space-y-4 min-h-[220px]">
+                <p id="typed-letter" class="whitespace-pre-line typing-cursor"></p>
+            </div>
+
+            <div id="letter-signature" class="mt-8 pt-4 border-t border-rosegold-400/20 text-right opacity-0 transition-opacity duration-1000">
+                <p class="font-script text-3xl sm:text-4xl text-rosegold-300">Con todo mi amor, tu novio ❤️</p>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. TARJETAS GIRATORIAS (FLIP CARDS) & FRASCO DE DESEOS
+             ===================================================================== -->
+        <section class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="font-serif text-3xl sm:text-4xl text-cream">6 Razones (de millones) Por Las Que Te Amo</h2>
+                <p class="text-sm text-rosegold-300">Toca cada tarjeta para descubrir lo que siento por ti</p>
+            </div>
+
+            <!-- Grid de 6 Flip Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Tarjeta 1 -->
+                <div class="flip-card h-52 perspective cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border-rosegold-400/30 hover:border-rosegold-400 transition-colors">
+                            <span class="w-12 h-12 rounded-full bg-wine-800 flex items-center justify-center text-rosegold-400 text-xl mb-3">
+                                <i class="fas fa-smile-beam"></i>
+                            </span>
+                            <h3 class="font-serif text-xl text-cream">Razón #1</h3>
+                            <p class="text-xs text-rosegold-300 mt-2">Toca para voltear ✨</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-wine-800 to-wine-900 border border-rosegold-400 p-6 flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-cream text-base">
+                                "Tu sonrisa tiene el poder de arreglar hasta el día más pesado. Verte feliz es mi mayor alegría, mi negrita."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="flip-card h-52 perspective cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border-rosegold-400/30 hover:border-rosegold-400 transition-colors">
+                            <span class="w-12 h-12 rounded-full bg-wine-800 flex items-center justify-center text-rosegold-400 text-xl mb-3">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                            <h3 class="font-serif text-xl text-cream">Razón #2</h3>
+                            <p class="text-xs text-rosegold-300 mt-2">Toca para voltear ✨</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-wine-800 to-wine-900 border border-rosegold-400 p-6 flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-cream text-base">
+                                "La forma en que me miras me hace sentir el hombre más afortunado del mundo entero."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="flip-card h-52 perspective cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border-rosegold-400/30 hover:border-rosegold-400 transition-colors">
+                            <span class="w-12 h-12 rounded-full bg-wine-800 flex items-center justify-center text-rosegold-400 text-xl mb-3">
+                                <i class="fas fa-hands-helping"></i>
+                            </span>
+                            <h3 class="font-serif text-xl text-cream">Razón #3</h3>
+                            <p class="text-xs text-rosegold-300 mt-2">Toca para voltear ✨</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-wine-800 to-wine-900 border border-rosegold-400 p-6 flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-cream text-base">
+                                "Contigo puedo ser yo mismo sin filtros. Eres mi novia, mi cómplice y mi mejor amiga."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="flip-card h-52 perspective cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border-rosegold-400/30 hover:border-rosegold-400 transition-colors">
+                            <span class="w-12 h-12 rounded-full bg-wine-800 flex items-center justify-center text-rosegold-400 text-xl mb-3">
+                                <i class="fas fa-heart"></i>
+                            </span>
+                            <h3 class="font-serif text-xl text-cream">Razón #4</h3>
+                            <p class="text-xs text-rosegold-300 mt-2">Toca para voltear ✨</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-wine-800 to-wine-900 border border-rosegold-400 p-6 flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-cream text-base">
+                                "Tus abrazos son mi lugar seguro. En tus brazos el tiempo se detiene y todo está bien."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="flip-card h-52 perspective cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border-rosegold-400/30 hover:border-rosegold-400 transition-colors">
+                            <span class="w-12 h-12 rounded-full bg-wine-800 flex items-center justify-center text-rosegold-400 text-xl mb-3">
+                                <i class="fas fa-star"></i>
+                            </span>
+                            <h3 class="font-serif text-xl text-cream">Razón #5</h3>
+                            <p class="text-xs text-rosegold-300 mt-2">Toca para voltear ✨</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-wine-800 to-wine-900 border border-rosegold-400 p-6 flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-cream text-base">
+                                "Admiro tu esencia, tu ternura y esa energía única que hace que cada momento juntos sea inolvidable."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div class="flip-card h-52 perspective cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center border-rosegold-400/30 hover:border-rosegold-400 transition-colors">
+                            <span class="w-12 h-12 rounded-full bg-wine-800 flex items-center justify-center text-rosegold-400 text-xl mb-3">
+                                <i class="fas fa-infinity"></i>
+                            </span>
+                            <h3 class="font-serif text-xl text-cream">Razón #6</h3>
+                            <p class="text-xs text-rosegold-300 mt-2">Toca para voltear ✨</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-wine-800 to-wine-900 border border-rosegold-400 p-6 flex flex-col items-center justify-center text-center">
+                            <p class="font-serif italic text-cream text-base">
+                                "Porque estos 7 meses son apenas el comienzo de la historia más bonita que quiero seguir escribiendo contigo."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frasco de Mensajes / Deseos -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center max-w-2xl mx-auto mt-8">
+                <h3 class="font-serif text-2xl text-rosegold-300 mb-2">
+                    <i class="fas fa-magic mr-2"></i>Frasco de Amor para Mi Negrita
+                </h3>
+                <p class="text-xs sm:text-sm text-cream/75 mb-5">
+                    ¿Necesitas un recordatorio extra? Saca un papelito del frasco
+                </p>
+                
+                <div id="jar-message-box" class="min-h-[80px] flex items-center justify-center p-4 rounded-2xl bg-wine-950/70 border border-rosegold-400/30 mb-5 transition-all">
+                    <p id="jar-text" class="font-serif italic text-base sm:text-lg text-cream">
+                        "Presiona el botón de abajo para sacar un mensaje..."
+                    </p>
+                </div>
+
+                <button onclick="drawLoveNote()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rosegold-500 to-rosegold-400 text-wine-950 font-semibold text-sm shadow-lg hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+                    <i class="fas fa-heart mr-2"></i>Sacar un mensaje nuevo
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. DINÁMICA ROMÁNTICA INTERACTIVA (BOTÓN JUGUETÓN PARA HOY)
+             ===================================================================== -->
+        <section class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border-2 border-rosegold-400/40">
+            <span class="inline-block px-3 py-1 rounded-full bg-rosegold-400/20 text-rosegold-300 text-xs uppercase tracking-widest mb-4">
+                Pregunta muy importante para este día especial
+            </span>
+            
+            <h2 class="font-script text-4xl sm:text-6xl text-cream mb-4 gold-glow">
+                Mi negrita, ¿me sigues eligiendo para muchos meses más y me das muchos besos hoy?
+            </h2>
+            
+            <p id="playful-hint" class="text-sm text-rosegold-300 mb-8 h-6">
+                Piénsalo bien antes de responder... 😉
+            </p>
+
+            <!-- Contenedor de botones interactivos -->
+            <div id="buttons-arena" class="relative h-36 sm:h-32 flex items-center justify-center gap-6">
+                <button id="yes-btn" onclick="celebrateYes()" class="z-20 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-rosegold-500 to-rosegold-400 text-wine-950 font-bold text-lg shadow-xl shadow-rose-500/30 hover:scale-110 transition-transform cursor-pointer">
+                    ¡SÍ, MUCHÍSIMOS! ❤️
+                </button>
+
+                <button id="no-btn" onmouseover="dodgeButton()" ontouchstart="dodgeButton(event)" onclick="dodgeButton()" class="z-20 px-6 py-3 rounded-full bg-wine-950/90 border border-rosegold-400/40 text-cream/80 font-medium text-sm transition-all duration-200 cursor-pointer">
+                    No 😢
+                </button>
+            </div>
+
+            <!-- Mensaje de celebración al presionar SÍ -->
+            <div id="yes-celebration" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-wine-800/90 to-wine-900/90 border border-rosegold-400 animate-fade-in">
+                <p class="font-script text-4xl text-rosegold-300 mb-2">¡Sabía que dirías que sí! 🥰✨</p>
+                <p class="font-serif text-cream text-base sm:text-lg">
+                    Qué felicidad tenerte hoy conmigo, abrazarte fuerte y celebrar por adelantado nuestros 7 meses juntos. ¡Te amo infinito, mi negrita!
+                </p>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="text-center pb-10 space-y-3">
+            <div class="flex items-center justify-center gap-2 text-rosegold-400">
+                <span class="h-px w-12 bg-rosegold-400/30"></span>
+                <i class="fas fa-heart animate-heartbeat"></i>
+                <span class="h-px w-12 bg-rosegold-400/30"></span>
+            </div>
+            <p class="font-serif text-sm text-cream/70">
+                Hecho con todo mi amor para ti • 08/05/2026 — 08/12/2026
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Canvas superior para explosiones de confeti y corazones -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Audio de fondo (asegúrate de tener el archivo te_sueno.mp3 en la misma carpeta) -->
+    <audio id="mi-cancion" src="te_sueno.mp3" preload="auto" loop></audio>
+
+    <script>
+        /* =====================================================================
+           CONFIGURACIÓN DE FECHAS Y CONTADORES EN TIEMPO REAL
+           ===================================================================== */
+        // Fecha de inicio: 8 de mayo de 2026
+        const startDate = new Date('2026-05-08T00:00:00');
+        // Fecha oficial de 7 meses: 8 de diciembre de 2026
+        const targetAnniversary = new Date('2026-12-08T00:00:00');
+
+        function updateTimers() {
+            const now = new Date();
+
+            // 1. Tiempo juntos desde el 8 de mayo de 2026
+            const diffTogether = now - startDate;
+            if (diffTogether > 0) {
+                const days = Math.floor(diffTogether / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diffTogether / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diffTogether / 1000 / 60) % 60);
+                const seconds = Math.floor((diffTogether / 1000) % 60);
+
+                document.getElementById('together-days').textContent = days;
+                document.getElementById('together-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('together-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('together-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            // 2. Cuenta regresiva hacia el 8 de diciembre de 2026
+            const diffCountdown = targetAnniversary - now;
+            if (diffCountdown > 0) {
+                const cdDays = Math.floor(diffCountdown / (1000 * 60 * 60 * 24));
+                const cdHours = Math.floor((diffCountdown / (1000 * 60 * 60)) % 24);
+                const cdMinutes = Math.floor((diffCountdown / 1000 / 60) % 60);
+                const cdSeconds = Math.floor((diffCountdown / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = cdDays;
+                document.getElementById('cd-hours').textContent = String(cdHours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(cdMinutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(cdSeconds).padStart(2, '0');
+            } else {
+                // Si ya llegó o pasó el 8 de diciembre
+                document.getElementById('countdown-subtitle').textContent = "¡Hoy celebramos oficialmente nuestros 7 meses juntos! 🎉❤️";
+                document.getElementById('countdown-grid').innerHTML = `
+                    <div class="px-6 py-3 rounded-2xl bg-rosegold-500/20 border border-rosegold-400 text-rosegold-300 font-serif text-xl">
+                        ¡Felices 7 Meses Mi Amor! 🥂✨
+                    </div>
+                `;
+            }
+        }
+        setInterval(updateTimers, 1000);
+        updateTimers();
+
+        /* =====================================================================
+           MÚSICA DE FONDO CON ARCHIVO MP3 (MI CANCIÓN)
+           ===================================================================== */
+        const audio = document.getElementById('mi-cancion');
+        let isPlayingMusic = false;
+
+        function updateMusicUI() {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+
+            if (icon) {
+                icon.className = isPlayingMusic
+                    ? 'fas fa-pause text-sm text-rosegold-400'
+                    : 'fas fa-play text-sm text-rosegold-400';
+            }
+            if (label) {
+                label.textContent = isPlayingMusic ? 'Pausar música' : 'Reproducir música';
+            }
+        }
+
+        function startMusic() {
+            if (!audio) return;
+            audio.play().then(() => {
+                isPlayingMusic = true;
+                updateMusicUI();
+            }).catch((err) => {
+                console.log('No se pudo reproducir el audio automáticamente:', err);
+            });
+        }
+
+        function stopMusic() {
+            if (!audio) return;
+            audio.pause();
+            isPlayingMusic = false;
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (!audio) return;
+            if (!isPlayingMusic) {
+                startMusic();
+            } else {
+                stopMusic();
+            }
+        }
+
+        /* =====================================================================
+           APERTURA DE LA SORPRESA & EFECTO MÁQUINA DE ESCRIBIR
+           ===================================================================== */
+        const letterText = `Mi negrita hermosa,\n\nSé que nuestro aniversario oficial de 7 meses es el 8 de diciembre, pero hoy que por fin nos vemos no quise esperar ni un segundo más para celebrar este día especial juntos y darte esta sorpresa.\n\nDesde aquel 8 de mayo de 2026 en que empezamos esta historia, cada día a tu lado se ha convertido en mi regalo favorito. Gracias por tus risas, por tu cariño, por apoyarme y por iluminar mi vida de una manera tan bonita.\n\nSiete meses parecen pasar volando cuando estoy contigo, y lo único que deseo es seguir amándote y creando miles de recuerdos juntos. Hoy quiero darte un abrazo enorme y recordarte en persona lo mucho que te amo.`;
+
+        let charIndex = 0;
+        let typingTimer = null;
+
+        function typeWriter() {
+            const element = document.getElementById('typed-letter');
+            if (charIndex < letterText.length) {
+                element.textContent += letterText.charAt(charIndex);
+                charIndex++;
+                typingTimer = setTimeout(typeWriter, 32);
+            } else {
+                element.classList.remove('typing-cursor');
+                document.getElementById('letter-signature').classList.remove('opacity-0');
+                document.getElementById('skip-typing-btn').style.display = 'none';
+            }
+        }
+
+        function instantFinishLetter() {
+            clearTimeout(typingTimer);
+            const element = document.getElementById('typed-letter');
+            element.textContent = letterText;
+            element.classList.remove('typing-cursor');
+            document.getElementById('letter-signature').classList.remove('opacity-0');
+            document.getElementById('skip-typing-btn').style.display = 'none';
+        }
+
+        function openSurprise() {
+            const envelope = document.getElementById('envelope-wrapper');
+            const welcome = document.getElementById('welcome-screen');
+            const main = document.getElementById('main-content');
+            const controls = document.getElementById('floating-controls');
+
+            // Animar sobre y reproducir música
+            envelope.classList.add('envelope-open');
+            startMusic();
+            launchConfetti(80);
+
+            setTimeout(() => {
+                welcome.style.opacity = '0';
+                setTimeout(() => {
+                    welcome.style.display = 'none';
+                    main.classList.remove('opacity-0');
+                    controls.classList.remove('opacity-0');
+                    // Iniciar carta después de mostrar contenido
+                    setTimeout(typeWriter, 600);
+                }, 900);
+            }, 500);
+        }
+
+        /* =====================================================================
+           FRASCO DE MENSAJES TIERNOS
+           ===================================================================== */
+        const loveNotes = [
+            "Eres lo primero que pienso al despertar y lo último antes de dormir, mi negrita. 🌙❤️",
+            "No importa qué tan largo sea el día, tenerte hoy conmigo hace que todo valga la pena. ✨",
+            "Me encanta todo de ti: tu voz, tu risa, tu forma de ser y cómo me haces sentir. 🥰",
+            "7 meses siendo el novio más feliz del mundo gracias a ti. 🥂💕",
+            "Vales un millón de besos y hoy te voy a cobrar por lo menos mil. 😘",
+            "Contigo aprendí que el amor bonito sí existe y tiene tu nombre. 🌹",
+            "Gracias por ser mi paz, mi alegría y mi lugar favorito en el mundo. 🏡❤️"
+        ];
+        let lastNoteIdx = -1;
+
+        function drawLoveNote() {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * loveNotes.length);
+            } while (idx === lastNoteIdx);
+            lastNoteIdx = idx;
+
+            const box = document.getElementById('jar-message-box');
+            const textEl = document.getElementById('jar-text');
+
+            box.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+                textEl.textContent = `"${loveNotes[idx]}"`;
+                box.style.transform = 'scale(1)';
+            }, 150);
+            launchConfetti(35);
+        }
+
+        /* =====================================================================
+           DINÁMICA DEL BOTÓN "NO" QUE ESCAPA & EXPLOSIÓN DE "SÍ"
+           ===================================================================== */
+        const playfulHints = [
+            "¡Ups! Ese botón está descompuesto 😜",
+            "¡Nop! Intenta con el otro botón ❤️",
+            "¿Segura? ¡Hoy que estamos juntos te toca darme muchos besos! 😘",
+            "¡Ese botón le tiene miedo a decir que no! 😂",
+            "¡Casi lo atrapas... pero no! Mejor presiona el SÍ 💕"
+        ];
+        let dodgeCount = 0;
+
+        function dodgeButton(e) {
+            if (e) e.preventDefault();
+            const noBtn = document.getElementById('no-btn');
+            const arena = document.getElementById('buttons-arena');
+            const hint = document.getElementById('playful-hint');
+
+            const arenaRect = arena.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calcular nueva posición aleatoria dentro del contenedor
+            const maxX = Math.max(20, arenaRect.width - btnRect.width - 20);
+            const maxY = Math.max(10, arenaRect.height - btnRect.height - 10);
+
+            const randomX = Math.floor(Math.random() * maxX) - (arenaRect.width / 2) + (btnRect.width / 2);
+            const randomY = Math.floor(Math.random() * maxY) - (arenaRect.height / 2) + (btnRect.height / 2);
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            hint.textContent = playfulHints[dodgeCount % playfulHints.length];
+            dodgeCount++;
+        }
+
+        function celebrateYes() {
+            const noBtn = document.getElementById('no-btn');
+            const celebration = document.getElementById('yes-celebration');
+            const hint = document.getElementById('playful-hint');
+
+            noBtn.style.display = 'none';
+            hint.textContent = "¡Respuesta correcta! 💖";
+            celebration.classList.remove('hidden');
+            
+            // Asegurar que la música suene si estaba pausada
+            if (!isPlayingMusic) startMusic();
+            
+            // Lanzar gran explosión de corazones y confeti
+            launchConfetti(160);
+        }
+
+        /* =====================================================================
+           PARTÍCULAS DE FONDO (CORAZONES Y DESTELLOS FLOTANTES)
+           ===================================================================== */
+        const bgCanvas = document.getElementById('particles-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeBgCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBgCanvas);
+        resizeBgCanvas();
+
+        class FloatingParticle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * bgCanvas.width;
+                this.y = initial ? Math.random() * bgCanvas.height : bgCanvas.height + 20;
+                this.size = Math.random() * 10 + 4;
+                this.speedY = Math.random() * 0.7 + 0.25;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.15;
+                this.isHeart = Math.random() > 0.45;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) this.reset();
+            }
+            draw() {
+                bgCtx.save();
+                bgCtx.globalAlpha = this.opacity;
+                bgCtx.fillStyle = this.isHeart ? '#e6a89c' : '#fdf6f0';
+                
+                if (this.isHeart) {
+                    const s = this.size * 0.6;
+                    bgCtx.translate(this.x, this.y);
+                    bgCtx.beginPath();
+                    bgCtx.moveTo(0, s / 4);
+                    bgCtx.bezierCurveTo(0, 0, -s, 0, -s, s / 2);
+                    bgCtx.bezierCurveTo(-s, s, 0, s * 1.4, 0, s * 1.7);
+                    bgCtx.bezierCurveTo(0, s * 1.4, s, s, s, s / 2);
+                    bgCtx.bezierCurveTo(s, 0, 0, 0, 0, s / 4);
+                    bgCtx.fill();
+                } else {
+                    bgCtx.beginPath();
+                    bgCtx.arc(this.x, this.y, this.size * 0.22, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+                bgCtx.restore();
+            }
+        }
+
+        for (let i = 0; i < 45; i++) {
+            particles.push(new FloatingParticle());
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateBg);
+        }
+
+        /* =====================================================================
+           CONFETI Y CORAZONES DE CELEBRACIÓN
+           ===================================================================== */
+        const confCanvas = document.getElementById('confetti-canvas');
+        const confCtx = confCanvas.getContext('2d');
+        let confettiPieces = [];
+
+        function resizeConfCanvas() {
+            confCanvas.width = window.innerWidth;
+            confCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfCanvas);
+        resizeConfCanvas();
+
+        function launchConfetti(amount = 100) {
+            const colors = ['#e6a89c', '#f5d0c5', '#ff4d6d', '#ffb3c1', '#ffd166', '#ffffff'];
+            for (let i = 0; i < amount; i++) {
+                confettiPieces.push({
+                    x: confCanvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: confCanvas.height / 2 + 50,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 1) * 18 - 4,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.35
+                });
+            }
+        }
+
+        function animateConfetti() {
+            confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            for (let i = confettiPieces.length - 1; i >= 0; i--) {
+                const c = confettiPieces[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += c.gravity;
+                c.rotation += c.rotSpeed;
+
+                confCtx.save();
+                confCtx.translate(c.x, c.y);
+                confCtx.rotate((c.rotation * Math.PI) / 180);
+                confCtx.fillStyle = c.color;
+                confCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+                confCtx.restore();
+
+                if (c.y > confCanvas.height + 30) {
+                    confettiPieces.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        window.onload = function() {
+            animateBg();
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
